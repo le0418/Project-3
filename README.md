@@ -1,62 +1,34 @@
-\## Project Overview
-
-
+Project Overview
 
 This project demonstrates infrastructure provisioning with Terraform and automated web server configuration with Ansible on Amazon Web Services (AWS).
 
-
-
 Terraform provisions an EC2 instance, S3 bucket, IAM role, instance profile, and security group. Ansible connects to the EC2 instance using SSH, installs Nginx, and deploys a custom \*\*Hello, World!\*\* web page.
 
+Live Application
 
-
-\## Live Application
-
-
-
-\*\*Website:\*\* http://32.199.166.98
-
-
+Website: http://32.199.166.98
 
 The application displays a Hello, World! message confirming successful deployment using Terraform and Ansible.
 
-
-
 The public IP is assigned dynamically and may change if the instance is stopped and started.
 
+Architecture
 
-
-\## Architecture
-
-
-
-\- \*\*Cloud provider:\*\* AWS
-
-\- \*\*Region:\*\* us-east-1
-
-\- \*\*Compute:\*\* EC2 t3.micro running Amazon Linux 2023
-
-\- \*\*Web server:\*\* Nginx
-
-\- \*\*Infrastructure as Code:\*\* Terraform
-
-\- \*\*Configuration management:\*\* Ansible
-
-\- \*\*Storage:\*\* Amazon S3
-
-\- \*\*Identity and access:\*\* IAM role and instance profile
-
-\- \*\*Networking:\*\* Default VPC and subnet with a dedicated security group
-
-
+Cloud provider: AWS
+Region: us-east-1
+Compute:EC2 t3.micro running Amazon Linux 2023
+Web server: Nginx
+Infrastructure as Code:Terraform
+Configuration management: Ansible
+Storage: Amazon S3
+Identity and access:IAM role and instance profile
+Networking: Default VPC and subnet with a dedicated security group
 
 Traffic flows from a web browser over HTTP port 80 to the EC2 instance running Nginx. Ansible connects over SSH port 22 to install and configure the web server.
 
 
 
-\## Project Structure
-
-
+Project Structure
 
 cloud-engineer-challenge-3/
 
@@ -88,66 +60,33 @@ cloud-engineer-challenge-3/
 
 └── README.md
 
-
-
-\## Prerequisites
-
-
+Prerequisites
 
 - AWS account with permissions to provision the required resources
-
 - AWS CLI configured with appropriate credentials
-
 - Terraform
-
 - Ansible
-
 - SSH key pair available in the selected AWS region
-
 - Git
-
 - Linux or WSL2 environment for running Ansible
 
-
-
-## Terraform Deployment
-
-
-
+Terraform Deployment
 1\. Navigate to the `terraform` directory.
-
 2\. Copy `terraform.tfvars.example` to `terraform.tfvars`.
-
 3\. Configure the required variables, including a globally unique S3 bucket name, SSH key name, and authorized SSH CIDR.
-
 4\. Initialize and validate Terraform.
 
-
-
 bash
-
 terraform init
-
 terraform fmt -check
-
 terraform validate
-
 terraform plan -out=challenge3.tfplan
-
 terraform apply challenge3.tfplan
-
 terraform output
-
-
-
 
 Terraform provisions eight AWS resources, including the EC2 instance, S3 bucket and its security configurations, IAM resources, and security group.
 
-
-
-\## Ansible Configuration
-
-
+Ansible Configuration
 
 1\. Navigate to the `ansible` directory.
 
@@ -156,81 +95,41 @@ Terraform provisions eight AWS resources, including the EC2 instance, S3 bucket 
 3\. Update the EC2 public IP address and local private-key path.
 
 4\. Verify connectivity.
-
-
-
 bash
-
 ansible -i inventory.ini webservers -m ping
 
-
 5\. Validate and execute the playbook.
-
-
 bash
 
 ansible-playbook -i inventory.ini playbook.yml --syntax-check
 
 ansible-playbook -i inventory.ini playbook.yml
 
-
-
 The playbook installs Nginx, deploys the HTML page, and ensures that Nginx is enabled and running.
 
-
-
-\## Deployment Results
-
-
+Deployment Results
 
 The Terraform deployment completed successfully:
-
-
-
 - 8 resources added
-
 - 0 resources changed
-
 - 0 resources destroyed
 
-
-
 The initial Ansible execution completed successfully:
-
-
-
 - 5 tasks successful
-
 - 4 changes
-
 - 0 unreachable hosts
-
 - 0 failed tasks
-
-
 
 A second Ansible execution confirmed idempotency:
 
-
-
 4 tasks successful
-
 0 changes
-
 0 unreachable hosts
-
 0 failed tasks
 
-
-
-\## Validation
-
-
+Validation
 
 The following checks were completed successfully:
-
-
-
 - SSH access to the EC2 instance
 
 - Ansible connectivity test returning `pong`
@@ -243,12 +142,7 @@ The following checks were completed successfully:
 
 - TCP port 80 connectivity successful
 
-
-
-\## Security Considerations
-
-
-
+Security Considerations
 - SSH access is restricted to an authorized source IP address.
 
 - HTTP port 80 is publicly accessible for the demonstration.
